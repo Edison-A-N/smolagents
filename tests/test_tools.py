@@ -129,15 +129,15 @@ class TestTool:
             ("no_input_tool", 'def no_input_tool() -> string:\n    """Tool with no inputs\n    """'),
             (
                 "single_input_tool",
-                'def single_input_tool(text: string) -> string:\n    """Tool with one input\n\n    Args:\n        text: Input text\n    """',
+                'def single_input_tool(text: string) -> string:\n    """Tool with one input\n\n    Args:\n        dict (input schema): This tool expects arguments that strictly adhere to the following JSON schema:\n            {\n                "text": {\n                    "type": "string",\n                    "description": "Input text"\n                }\n            }\n    """',
             ),
             (
                 "multi_input_tool",
-                'def multi_input_tool(text: string, count: integer) -> object:\n    """Tool with multiple inputs\n\n    Args:\n        text: Text input\n        count: Number count\n    """',
+                'def multi_input_tool(text: string, count: integer) -> object:\n    """Tool with multiple inputs\n\n    Args:\n        dict (input schema): This tool expects arguments that strictly adhere to the following JSON schema:\n            {\n                "text": {\n                    "type": "string",\n                    "description": "Text input"\n                },\n                "count": {\n                    "type": "integer",\n                    "description": "Number count"\n                }\n            }\n    """',
             ),
             (
                 "multiline_description_tool",
-                'def multiline_description_tool(input: string) -> string:\n    """This is a tool with\n    multiple lines\n    in the description\n\n    Args:\n        input: Some input\n    """',
+                'def multiline_description_tool(input: string) -> string:\n    """This is a tool with\n    multiple lines\n    in the description\n\n    Args:\n        dict (input schema): This tool expects arguments that strictly adhere to the following JSON schema:\n            {\n                "input": {\n                    "type": "string",\n                    "description": "Some input"\n                }\n            }\n    """',
             ),
         ],
     )

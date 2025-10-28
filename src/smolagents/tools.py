@@ -270,11 +270,10 @@ class Tool(BaseTool):
 
         # Add arguments documentation
         if self.inputs:
-            args_descriptions = "\n".join(
-                f"{arg_name}: {arg_schema['description']}" for arg_name, arg_schema in self.inputs.items()
-            )
-            args_doc = f"Args:\n{textwrap.indent(args_descriptions, '    ')}"
-            tool_doc += f"\n\n{args_doc}"
+            formatted_inputs = json.dumps(self.inputs, indent=4)
+            indented_inputs = textwrap.indent(formatted_inputs, "        ")
+            args_doc = f"\nArgs:\n    dict (input schema): This tool expects arguments that strictly adhere to the following JSON schema:\n{indented_inputs}"
+            tool_doc += f"\n{args_doc}"
 
         # Add returns documentation with output schema if it exists
         if has_schema:
