@@ -270,14 +270,14 @@ class Tool(BaseTool):
 
         # Add arguments documentation
         if self.inputs:
-            formatted_inputs = json.dumps(self.inputs, indent=4)
+            formatted_inputs = json.dumps(self.inputs, indent=4, ensure_ascii=False)
             indented_inputs = textwrap.indent(formatted_inputs, "        ")
             args_doc = f"\nArgs:\n    dict (input schema): This tool expects arguments that strictly adhere to the following JSON schema:\n{indented_inputs}"
             tool_doc += f"\n{args_doc}"
 
         # Add returns documentation with output schema if it exists
         if has_schema:
-            formatted_schema = json.dumps(self.output_schema, indent=4)
+            formatted_schema = json.dumps(self.output_schema, indent=4, ensure_ascii=False)
             indented_schema = textwrap.indent(formatted_schema, "        ")
             returns_doc = f"\nReturns:\n    dict (structured output): This tool ALWAYS returns a dictionary that strictly adheres to the following JSON schema:\n{indented_schema}"
             tool_doc += f"\n{returns_doc}"
